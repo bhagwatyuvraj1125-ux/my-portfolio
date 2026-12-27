@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+@theme {
+  /* Fonts — Swiss Minimal Engineering System (Manrope + Tabular Mono) */
+  --font-display: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Crisp White & Light-Grey Canvas (60%) */
+  --color-canvas: #ffffff;
+  --color-navy: #f8fafc;
+  --color-surface: #ffffff;
+  --color-surface-elevated: #f8fafc;
+  --color-surface-hover: #f1f5f9;
+
+  /* Subtle Architectural Borders (30%) */
+  --color-line: #e2e8f0;
+  --color-line-strong: #cbd5e1;
+
+  /* Dark Navy Typography Ink Hierarchy */
+  --color-ink: #0f172a;
+  --color-ink-secondary: #475569;
+  --color-ink-muted: #64748b;
+
+  /* Electric Blue Primary Accent (10%) */
+  --color-accent-blue: #2563eb;
+  --color-accent-blue-hover: #1d4ed8;
+  --color-accent-blue-soft: #eff6ff;
+
+  /* Semantic Indicators (always paired with explicit text labels) */
+  --color-signal-ready: #059669;
+  --color-signal-pending: #d97706;
+  --color-signal-alert: #dc2626;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    color-scheme: light;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    min-height: 100vh;
+    overflow-x: hidden;
+    letter-spacing: -0.004em;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent-blue);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* Subtle architectural drafting grid — restrained hairline grey */
+.engineering-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(226, 232, 240, 0.55) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(226, 232, 240, 0.55) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Retained empty utility hooks so no component loses subtle layout semantics */
+.radial-canvas-vignette {
+  background: transparent;
+}
+
+.radial-hero-right {
+  background: transparent;
+}
