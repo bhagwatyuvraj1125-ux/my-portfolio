@@ -39,7 +39,6 @@ const EMPTY_CONTACT_DETAILS: EditableContactDetails = {
   email: '',
   linkedin: '',
   github: '',
-  fiverr: '',
 };
 
 type AppRoute =
@@ -73,7 +72,6 @@ function loadContactDetails(): EditableContactDetails {
       email: typeof parsed.email === 'string' ? parsed.email : '',
       linkedin: typeof parsed.linkedin === 'string' ? parsed.linkedin : '',
       github: typeof parsed.github === 'string' ? parsed.github : '',
-      fiverr: typeof parsed.fiverr === 'string' ? parsed.fiverr : '',
     };
   } catch {
     return EMPTY_CONTACT_DETAILS;
@@ -90,11 +88,9 @@ export default function App() {
   const [highlightedSocial, setHighlightedSocial] = useState<SocialLink | null>(
     null
   );
-  const [contactDetails, setContactDetails] = useState<EditableContactDetails>(
-    loadContactDetails
-  );
+  const [contactDetails] = useState<EditableContactDetails>(loadContactDetails);
 
-  // Build synchronized socialLinks reflecting editable Email / LinkedIn / GitHub / Fiverr
+  // Build synchronized socialLinks reflecting configured Email / LinkedIn / GitHub
   const liveSocialLinks: SocialLink[] = useMemo(() => {
     return SITE_CONFIG.socialLinks.map((base) => {
       const value = contactDetails[base.id]?.trim();
@@ -112,24 +108,6 @@ export default function App() {
       };
     });
   }, [contactDetails]);
-
-  const updateContactDetails = (next: EditableContactDetails) => {
-    setContactDetails(next);
-    try {
-      window.localStorage.setItem(CONTACT_STORAGE_KEY, JSON.stringify(next));
-    } catch {
-      // Ignore storage quota issues
-    }
-  };
-
-  const resetContactDetails = () => {
-    setContactDetails(EMPTY_CONTACT_DETAILS);
-    try {
-      window.localStorage.removeItem(CONTACT_STORAGE_KEY);
-    } catch {
-      // Ignore
-    }
-  };
 
   // Sync browser Back/Forward hash route changes
   useEffect(() => {
@@ -296,11 +274,7 @@ export default function App() {
 
             <ResumeSection onOpenFullPreview={() => setResumeModalOpen(true)} />
 
-            <ContactSection
-              contactDetails={contactDetails}
-              onUpdateContactDetails={updateContactDetails}
-              onResetContactDetails={resetContactDetails}
-            />
+            <ContactSection contactDetails={contactDetails} />
           </>
         ) : null}
 

@@ -48,14 +48,7 @@ export const SITE_CONFIG: SiteConfig = {
       label: 'GitHub',
       href: '#github-placeholder',
       isPlaceholder: true,
-      hint: 'Add your GitHub profile URL in the Contact section or src/config/site.ts',
-    },
-    {
-      id: 'fiverr',
-      label: 'Fiverr',
-      href: '#fiverr-placeholder',
-      isPlaceholder: true,
-      hint: 'Add your Fiverr profile URL in the Contact section or src/config/site.ts',
+      hint: 'Add your GitHub profile URL in src/config/site.ts',
     },
   ],
   footerSections: [
@@ -612,7 +605,7 @@ export const SITE_CONFIG: SiteConfig = {
    */
   contactFormEndpoint: '',
   contactNote:
-    'Configure your public Email, LinkedIn, GitHub, Fiverr, and form endpoint in the Contact section or src/config/site.ts.',
+    'Configure your public Email, LinkedIn, GitHub, and form endpoint in src/config/site.ts.',
 };
 
 export interface ArchitectureItem {

@@ -13,7 +13,7 @@ export interface ContactModalProps {
 
 /**
  * Lightweight shortcut modal shown only if a placeholder link is clicked from outside
- * the Contact section—directs the user to configure Email, LinkedIn, GitHub, and Fiverr.
+ * the Contact section—directs the user to configure Email, LinkedIn, and GitHub.
  */
 export function ContactModal({
   open,

@@ -153,7 +153,7 @@ export interface ProjectEntry {
 }
 
 export interface SocialLink {
-  id: 'email' | 'linkedin' | 'github' | 'fiverr';
+  id: 'email' | 'linkedin' | 'github';
   label: string;
   href: string;
   isPlaceholder: boolean;

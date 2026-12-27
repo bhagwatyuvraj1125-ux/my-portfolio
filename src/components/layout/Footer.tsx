@@ -11,7 +11,7 @@ export interface FooterProps {
 
 /**
  * Minimal engineering portfolio footer with crisp social media icons
- * (Email, LinkedIn, GitHub, Fiverr) and clean site navigation.
+ * (Email, LinkedIn, GitHub) and clean site navigation.
  */
 export function Footer({
   socialLinks = SITE_CONFIG.socialLinks,

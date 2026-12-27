@@ -4,8 +4,6 @@ import {
   AlertCircle,
   Check,
   ExternalLink,
-  Pencil,
-  RotateCcw,
   Send,
 } from 'lucide-react';
 import { SITE_CONFIG } from '../../config/site';
@@ -21,13 +19,10 @@ export interface EditableContactDetails {
   email: string;
   linkedin: string;
   github: string;
-  fiverr: string;
 }
 
 export interface ContactSectionProps {
   contactDetails: EditableContactDetails;
-  onUpdateContactDetails: (next: EditableContactDetails) => void;
-  onResetContactDetails: () => void;
 }
 
 type SubmitState =
@@ -46,17 +41,10 @@ function formatLinkHref(id: SocialLink['id'], value: string): string | null {
 }
 
 /**
- * Minimal Swiss-inspired Contact section with editable Email, LinkedIn, GitHub,
- * and Fiverr fields plus a real-endpoint contact form (never fakes success).
+ * Minimal Swiss-inspired Contact section with Email, LinkedIn, and GitHub
+ * channels plus a real-endpoint contact form (never fakes success).
  */
-export function ContactSection({
-  contactDetails,
-  onUpdateContactDetails,
-  onResetContactDetails,
-}: ContactSectionProps) {
-  // Editable channel state
-  const [editingLinks, setEditingLinks] = useState(false);
-  const [draftLinks, setDraftLinks] = useState<EditableContactDetails>(contactDetails);
+export function ContactSection({ contactDetails }: ContactSectionProps) {
 
   // Contact form state
   const [fullName, setFullName] = useState('');
@@ -68,50 +56,24 @@ export function ContactSection({
   const channelEntries: Array<{
     id: SocialLink['id'];
     label: string;
-    placeholder: string;
     value: string;
   }> = [
     {
       id: 'email',
       label: 'Email',
-      placeholder: 'your.email@example.com',
       value: contactDetails.email,
     },
     {
       id: 'linkedin',
       label: 'LinkedIn',
-      placeholder: 'https://linkedin.com/in/your-profile',
       value: contactDetails.linkedin,
     },
     {
       id: 'github',
       label: 'GitHub',
-      placeholder: 'https://github.com/your-username',
       value: contactDetails.github,
     },
-    {
-      id: 'fiverr',
-      label: 'Fiverr',
-      placeholder: 'https://fiverr.com/your-username',
-      value: contactDetails.fiverr,
-    },
   ];
-
-  const handleOpenEditLinks = () => {
-    setDraftLinks(contactDetails);
-    setEditingLinks(true);
-  };
-
-  const handleSaveLinks = (e: React.FormEvent) => {
-    e.preventDefault();
-    onUpdateContactDetails({
-      email: draftLinks.email.trim(),
-      linkedin: draftLinks.linkedin.trim(),
-      github: draftLinks.github.trim(),
-      fiverr: draftLinks.fiverr.trim(),
-    });
-    setEditingLinks(false);
-  };
 
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
@@ -221,143 +183,66 @@ export function ContactSection({
           variants={fadeUpVariants}
           className="mt-14 grid grid-cols-1 gap-8 lg:grid-cols-12 items-start"
         >
-          {/* Left column: Editable Email, LinkedIn, GitHub, and Fiverr fields */}
+          {/* Left column: Email, LinkedIn, and GitHub contact channels */}
           <Card padding="lg" surface="elevated" className="lg:col-span-5 flex flex-col gap-6">
-            <div className="flex items-start justify-between gap-4">
-              <div className="flex flex-col gap-1">
-                <h3 className="font-display text-lg font-semibold text-[#0F172A]">
-                  Contact Channels
-                </h3>
-                <p className="text-[13px] text-[#475569] leading-relaxed">
-                  Editable fields for Email, LinkedIn, GitHub, and Fiverr. Changes save locally in your browser.
-                </p>
-              </div>
-              {!editingLinks ? (
-                <Button
-                  variant="outline"
-                  size="sm"
-                  leftIcon={<Pencil className="h-3.5 w-3.5" aria-hidden="true" />}
-                  onClick={handleOpenEditLinks}
-                >
-                  Edit
-                </Button>
-              ) : null}
+            <div className="flex flex-col gap-1">
+              <h3 className="font-display text-lg font-semibold text-[#0F172A]">
+                Contact Channels
+              </h3>
+              <p className="text-[13px] text-[#475569] leading-relaxed">
+                Direct contact links for Email, LinkedIn, and GitHub.
+              </p>
             </div>
 
-            {editingLinks ? (
-              <form onSubmit={handleSaveLinks} className="flex flex-col gap-4">
-                {channelEntries.map((entry) => (
-                  <div key={entry.id} className="flex flex-col gap-1.5">
-                    <label
-                      htmlFor={`edit-channel-${entry.id}`}
-                      className="text-xs font-medium text-[#475569] flex items-center gap-2"
-                    >
-                      <SocialIcon id={entry.id} className="h-3.5 w-3.5 text-[#2563EB]" />
-                      <span>{entry.label}</span>
-                    </label>
-                    <input
-                      id={`edit-channel-${entry.id}`}
-                      type={entry.id === 'email' ? 'email' : 'text'}
-                      value={draftLinks[entry.id]}
-                      onChange={(e) =>
-                        setDraftLinks((prev) => ({
-                          ...prev,
-                          [entry.id]: e.target.value,
-                        }))
-                      }
-                      placeholder={entry.placeholder}
-                      className="min-h-[42px] rounded-md border border-[#CBD5E1] bg-white px-3.5 text-sm text-[#0F172A] placeholder:text-[#94A3B8] focus:border-[#2563EB] focus:outline-none transition-colors"
-                    />
-                  </div>
-                ))}
-
-                <div className="pt-2 flex flex-wrap items-center justify-between gap-2">
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    size="sm"
-                    leftIcon={<RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />}
-                    onClick={() => {
-                      onResetContactDetails();
-                      setEditingLinks(false);
-                    }}
+            <ul className="divide-y divide-[#E2E8F0]">
+              {channelEntries.map((entry) => {
+                const href = formatLinkHref(entry.id, entry.value);
+                const isExternal = entry.id !== 'email' && Boolean(href);
+                return (
+                  <li
+                    key={entry.id}
+                    className="py-4 first:pt-1 last:pb-1 flex items-center justify-between gap-4"
                   >
-                    Reset
-                  </Button>
-                  <div className="flex items-center gap-2">
-                    <Button
-                      type="button"
-                      variant="outline"
-                      size="sm"
-                      onClick={() => setEditingLinks(false)}
-                    >
-                      Cancel
-                    </Button>
-                    <Button type="submit" variant="primary" size="sm">
-                      Save Links
-                    </Button>
-                  </div>
-                </div>
-              </form>
-            ) : (
-              <ul className="divide-y divide-[#E2E8F0]">
-                {channelEntries.map((entry) => {
-                  const href = formatLinkHref(entry.id, entry.value);
-                  const isExternal = entry.id !== 'email' && Boolean(href);
-                  return (
-                    <li
-                      key={entry.id}
-                      className="py-4 first:pt-1 last:pb-1 flex items-center justify-between gap-4"
-                    >
-                      <div className="flex items-center gap-3.5 min-w-0">
-                        <span className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-[#E2E8F0] bg-white text-[#2563EB] shrink-0">
-                          <SocialIcon id={entry.id} className="h-[18px] w-[18px]" />
+                    <div className="flex items-center gap-3.5 min-w-0">
+                      <span className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-[#E2E8F0] bg-white text-[#2563EB] shrink-0">
+                        <SocialIcon id={entry.id} className="h-[18px] w-[18px]" />
+                      </span>
+                      <div className="flex flex-col min-w-0">
+                        <span className="text-xs font-medium text-[#64748B]">
+                          {entry.label}
                         </span>
-                        <div className="flex flex-col min-w-0">
-                          <span className="text-xs font-medium text-[#64748B]">
-                            {entry.label}
+                        {href ? (
+                          <a
+                            href={href}
+                            target={isExternal ? '_blank' : undefined}
+                            rel={isExternal ? 'noopener noreferrer' : undefined}
+                            className="text-sm font-medium text-[#0F172A] hover:text-[#2563EB] transition-colors truncate"
+                          >
+                            {entry.value}
+                          </a>
+                        ) : (
+                          <span className="text-sm text-[#64748B] font-mono truncate">
+                            Not configured yet
                           </span>
-                          {href ? (
-                            <a
-                              href={href}
-                              target={isExternal ? '_blank' : undefined}
-                              rel={isExternal ? 'noopener noreferrer' : undefined}
-                              className="text-sm font-medium text-[#0F172A] hover:text-[#2563EB] transition-colors truncate"
-                            >
-                              {entry.value}
-                            </a>
-                          ) : (
-                            <span className="text-sm text-[#64748B] font-mono truncate">
-                              Not configured yet
-                            </span>
-                          )}
-                        </div>
+                        )}
                       </div>
+                    </div>
 
-                      {href ? (
-                        <a
-                          href={href}
-                          target={isExternal ? '_blank' : undefined}
-                          rel={isExternal ? 'noopener noreferrer' : undefined}
-                          aria-label={`Open ${entry.label}`}
-                          className="inline-flex h-8 w-8 items-center justify-center rounded-md text-[#64748B] hover:text-[#2563EB] transition-colors shrink-0"
-                        >
-                          <ExternalLink className="h-4 w-4" aria-hidden="true" />
-                        </a>
-                      ) : (
-                        <button
-                          type="button"
-                          onClick={handleOpenEditLinks}
-                          className="text-xs font-semibold text-[#2563EB] hover:text-[#1D4ED8] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-                        >
-                          Add
-                        </button>
-                      )}
-                    </li>
-                  );
-                })}
-              </ul>
-            )}
+                    {href ? (
+                      <a
+                        href={href}
+                        target={isExternal ? '_blank' : undefined}
+                        rel={isExternal ? 'noopener noreferrer' : undefined}
+                        aria-label={`Open ${entry.label}`}
+                        className="inline-flex h-8 w-8 items-center justify-center rounded-md text-[#64748B] hover:text-[#2563EB] transition-colors shrink-0"
+                      >
+                        <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                      </a>
+                    ) : null}
+                  </li>
+                );
+              })}
+            </ul>
 
             <div className="pt-4 border-t border-[#E2E8F0] text-xs text-[#64748B] leading-relaxed">
               Form endpoint status:{' '}
